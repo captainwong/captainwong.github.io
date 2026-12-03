@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Dark theme (default, no toggle)
+   加载顺序在 bootstrap / hux-blog / syntax.css 之后，同特异性规则按源序
+   胜出；原规则里带 !important 的（sidebar 链接、.table 边框等）这里同样
+   用 !important 压回去。要回到浅色主题，删掉 head.html 里这一行 link 即可。
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+}
+
+html {
+    background: #1c2024;
+}
+
+body {
+    background-color: #1c2024;
+    color: #c6ccd2;
+}
+
+/* ---------- 正文与排版 ---------- */
+
+h1, h2, h3, h4, h5, h6 {
+    color: #e2e6ea;
+}
+
+a {
+    color: #64b5d6;
+}
+a:hover,
+a:focus {
+    color: #93cfdf;
+}
+
+hr {
+    border-top-color: #383f45;
+}
+
+blockquote {
+    color: #9aa3ab;
+    border-left: 5px solid #383f45;
+}
+blockquote small,
+blockquote .small,
+blockquote footer,
+blockquote .footer {
+    color: #8b949e;
+}
+
+.text-muted {
+    color: #8b949e;
+}
+
+.small, .caption {
+    color: #9aa3ab;
+}
+
+/* ---------- 表格（markdown 裸表 + .table） ---------- */
+
+article table,
+.post-container table {
+    border-collapse: collapse;
+    margin: 30px 0;
+}
+article th,
+article td,
+.post-container th,
+.post-container td {
+    border: 1px solid #383f45;
+    padding: 6px 13px;
+}
+article th,
+.post-container th {
+    background-color: #242930;
+    color: #e2e6ea;
+}
+article tr:nth-child(2n),
+.post-container tr:nth-child(2n) {
+    background-color: #21262b;
+}
+
+.table th,
+.table td {
+    border: 1px solid #383f45 !important;
+}
+.table > thead > tr > th {
+    border-bottom: 2px solid #383f45 !important;
+}
+
+/* ---------- 代码块与行内代码 ---------- */
+
+code {
+    background-color: #2a2f34;
+    color: #d3d8de;
+}
+kbd {
+    background-color: #242930;
+    color: #c6ccd2;
+    border-color: #383f45;
+}
+
+pre,
+.highlight pre {
+    background-color: #22262b;
+    border: 1px solid #383f45;
+    color: #c9cdd3;
+}
+pre code,
+.highlight pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    border-radius: 0;
+}
+
+/* Pygments token 配色：GitHub Dark 风格 */
+.highlight .hll { background-color: #2d333b; }
+.highlight .c  { color: #8b949e; font-style: italic; }
+.highlight .cm { color: #8b949e; font-style: italic; }
+.highlight .c1 { color: #8b949e; font-style: italic; }
+.highlight .cs { color: #8b949e; font-style: italic; font-weight: bold; }
+.highlight .cp { color: #8b949e; font-weight: bold; }
+.highlight .err { color: #f85149; background-color: transparent; }
+.highlight .gd { color: #ffa198; background-color: rgba(248, 81, 73, 0.15); }
+.highlight .gi { color: #7ee787; background-color: rgba(63, 185, 80, 0.15); }
+.highlight .gr { color: #f85149; }
+.highlight .gt { color: #f85149; }
+.highlight .gh { color: #8b949e; }
+.highlight .gu { color: #8b949e; font-weight: bold; }
+.highlight .gp { color: #8b949e; }
+.highlight .go { color: #8b949e; }
+.highlight .w  { color: #6e7681; }
+.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn,
+.highlight .kp, .highlight .kr, .highlight .ow, .highlight .o {
+    color: #ff7b72; font-weight: bold;
+}
+.highlight .kt, .highlight .nc, .highlight .ne, .highlight .nf {
+    color: #d2a8ff; font-weight: bold;
+}
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo {
+    color: #79c0ff;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .sd,
+.highlight .s2, .highlight .se, .highlight .sh, .highlight .si,
+.highlight .sx, .highlight .sr, .highlight .s1, .highlight .ss {
+    color: #a5d6ff;
+}
+.highlight .n  { color: #c9d1d9; }
+.highlight .nn { color: #c9d1d9; }
+.highlight .na { color: #79c0ff; }
+.highlight .nb, .highlight .bp { color: #79c0ff; }
+.highlight .nt { color: #7ee787; }
+.highlight .nv, .highlight .no, .highlight .vc, .highlight .vg, .highlight .vi {
+    color: #79c0ff;
+}
+.highlight .ni { color: #d2a8ff; }
+
+/* ---------- 文章页 ---------- */
+
+.post-container a {
+    color: #64b5d6;
+}
+.post-container a:hover,
+.post-container a:focus {
+    color: #93cfdf;
+}
+.post-container h5,
+.post-container h6 {
+    color: #9aa3ab;
+}
+
+/* ---------- 首页文章预览 ---------- */
+
+.post-preview > a {
+    color: #d4d8dc;
+}
+.post-preview > a:hover,
+.post-preview > a:focus {
+    color: #93cfdf;
+}
+.post-preview > .post-meta {
+    color: #8b949e;
+}
+.post-preview > .post-meta > a {
+    color: #b8bec4;
+}
+.post-preview > .post-meta > a:hover,
+.post-preview > .post-meta > a:focus {
+    color: #93cfdf;
+}
+.post-content-preview {
+    color: #7d868f;
+}
+.post-content-preview:hover {
+    color: #93cfdf;
+}
+
+/* ---------- 导航栏 ---------- */
+
+/* 桌面端滚动后的固定导航栏（原来是白底深字） */
+.navbar-custom.is-fixed {
+    background-color: rgba(28, 32, 36, 0.92);
+    border-bottom: 1px solid #383f45;
+}
+.navbar-custom.is-fixed .navbar-brand {
+    color: #e2e6ea;
+}
+.navbar-custom.is-fixed .navbar-brand:hover,
+.navbar-custom.is-fixed .navbar-brand:focus {
+    color: #64b5d6;
+}
+.navbar-custom.is-fixed .nav li a {
+    color: #c6ccd2;
+}
+.navbar-custom.is-fixed .nav li a:hover,
+.navbar-custom.is-fixed .nav li a:focus {
+    color: #64b5d6;
+}
+
+/* 移动端展开菜单（原来是白底） */
+@media only screen and (max-width: 767px) {
+    .navbar-default .navbar-collapse {
+        background: #23272d;
+        box-shadow: 0 5px 10px 2px rgba(0, 0, 0, 0.5);
+    }
+    .navbar-default .navbar-nav > li > a {
+        color: #c6ccd2;
+    }
+    .navbar-default .navbar-nav > li > a:hover,
+    .navbar-default .navbar-nav > li > a:focus {
+        color: #64b5d6;
+    }
+    select {
+        color: #64b5d6;
+        border-color: #64b5d6;
+        background: #242930;
+    }
+}
+
+/* ---------- 侧栏（原规则带 !important，这里同样带） ---------- */
+
+.sidebar-container {
+    color: #a8b0b8;
+}
+.sidebar-container h5 {
+    color: #8b949e;
+}
+.sidebar-container h5 a {
+    color: #8b949e !important;
+}
+.sidebar-container a {
+    color: #a8b0b8 !important;
+}
+.sidebar-container a:hover,
+.sidebar-container a:active {
+    color: #64b5d6 !important;
+}
+.sidebar-container .tags a {
+    border-color: #8b949e;
+}
+.sidebar-container .tags a:hover,
+.sidebar-container .tags a:active {
+    border-color: #45a8bf;
+}
+
+/* ---------- 页脚 / 分页 / 标签 ---------- */
+
+footer .copyright a {
+    color: #64b5d6;
+}
+footer .copyright a:hover,
+footer .copyright a:focus {
+    color: #93cfdf;
+}
+
+.pager li > a,
+.pager li > span {
+    background-color: #242930;
+    border: 1px solid #383f45;
+}
+.pager li > a {
+    color: #c6ccd2;
+}
+.pager li > a:hover,
+.pager li > a:focus {
+    color: #ffffff;
+    background-color: #0085a1;
+    border: 1px solid #0085a1;
+}
+.pager .disabled > a,
+.pager .disabled > a:hover,
+.pager .disabled > a:focus,
+.pager .disabled > span {
+    color: #59626a;
+    background-color: #242930;
+}
+
+#tag_cloud a,
+#tag_cloud .tag {
+    background: #2e343a;
+    color: #b8bec4;
+}
+#tag_cloud a:hover,
+#tag_cloud .tag:hover,
+#tag_cloud a:active,
+#tag_cloud .tag:active {
+    background-color: #0085a1 !important;
+}
+
+.listing-seperator {
+    color: #45a8bf;
+}
+
+/* ---------- 表单（评论/联系页残留） ---------- */
+
+.floating-label-form-group {
+    border-bottom: 1px solid #383f45;
+}
+form .row:first-child .floating-label-form-group {
+    border-top: 1px solid #383f45;
+}
