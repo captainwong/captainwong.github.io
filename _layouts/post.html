@@ -49,6 +49,10 @@ layout: default
 
 				{{ content }}
 
+                {% if page.mermaid %}
+                {% include mermaid.html %}
+                {% endif %}
+
                 <hr>
 
                 {% if site.duoshuo_share && site.duoshuo_username %}
